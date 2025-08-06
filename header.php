@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="<?php language_attributes() ?>">
+<head>
+    <meta charset="<?php bloginfo('charset') ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> <?php bloginfo('name') ?> </title>
+   
+
+    <!----- jQuery google cdn ----->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+    <!--Slick carousel js-->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.9.0/slick.min.js" integrity="sha512-HGOnQO9+SP1V92SrtZfjqxxtLmVzqZpjFFekvzZVWoiASSQgSr4cw9Kqd2+l8Llp4Gm0G8GIFJ4ddwZilcdb8A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <!-- Boxicons CDN -->
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+
+<?php wp_head() ?>
+</head>
+<body <?php body_class() ?>>
+    <header>
+        <div class="container">
+            <div class="header-wrapper">
+                <!----- logo ----->
+                <?php if(has_custom_logo() ): ?>
+                    <?php the_custom_logo(); ?>
+
+                <?php else: ?>
+
+                    <a href="<?php echo esc_url( home_url('/') ) ?>">
+                        <img src="<?php echo get_template_directory_uri() ?>/assets/images/logo.png" alt="logo">
+                    </a>
+
+                <?php endif; ?>
+
+                <div class="logo">
+                   
+                </div>
+
+                <!----- main-menu and button ----->
+                <div class="menu-button-wrapper">
+                    <nav class="main-menu">
+                        <?php wp_nav_menu(array(
+                            'theme_location' => 'primary_Menu',
+                        )); ?>
+
+                    </nav>
+
+                    <!----- sign-up-btn ----->
+                    <div class="button btn-black">
+                        <a href="#">Sign Up</a>
+                    </div>
+
+
+                    <!----- phone menu ----->
+                    <div class="menu-btn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+
+                <!----- menu item for phone ----->
+                <div  id="navPhone" class="menu-item-phone">
+
+                    <!----- logo ----->
+                    <div class="logo-div">
+                        <div class="logo">
+                            <a href="index.html">
+                                <img src="<?php echo get_template_directory_uri() ?>/assets/images/logo.png" alt="logo">
+                            </a>
+                        </div>
+
+                        <div class="x-icon menu-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <line x1="18" y1="6" x2="6" y2="18" stroke-linecap="round" />
+                                <line x1="6" y1="6" x2="18" y2="18" stroke-linecap="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+
+
+                    <div class="menu-div">
+                        <nav class="main-menu-phone">
+                            <?php wp_nav_menu(array(
+                                'theme_location' => 'Mobile_Menu',
+                            )); ?>
+
+                        </nav>
+
+                        <!----- sign-up-btn ----->
+                        <div class="button btn-black">
+                            <a href="#">Sign Up</a>
+                        </div>
+                    </div>    
+                </div>
+            </div>
+        </div>
+    </header>
+
+   
